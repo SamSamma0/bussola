@@ -330,14 +330,15 @@ function emptyBlock(iconName, title, text) {
 function baseState() {
   return {
     version: VERSION,
+    schema: 2,
     createdAt: new Date().toISOString(),
     settings: {
       ownerName: '',
       studioName: 'Il mio studio',
       north: 'Trovare una app con 1.000 utenti attivi e 100 paganti, senza rompere la compliance e senza esaurirmi.',
       focusAppId: null,
-      hoursWeek: 20,
-      budget90: 1500,
+      hoursWeek: 8,
+      budget90: 50,
       partitaIva: 'later',
       channel: 'pwa',
       theme: 'system',
@@ -362,12 +363,16 @@ function seedState() {
 
   s.settings.ownerName = 'Marco';
   s.settings.studioName = 'Studio';
+  s.settings.hoursWeek = 8;
+  s.settings.budget90 = 50;
+  s.settings.partitaIva = 'later';
+  s.settings.channel = 'pwa';
   s.settings.seeded = true;
   s.settings.focusAppId = 'app_filo';
   s.settings.top3 = [
     { id: 'top_1', text: 'Lanciare Filo e raccogliere i primi 20 feedback reali.', done: false },
-    { id: 'top_2', text: 'Fare 10 interviste da 20 minuti: ascolta, non vendere.', done: false },
-    { id: 'top_3', text: 'Prenotare la consulenza dal commercialista su P.IVA e store.', done: false }
+    { id: 'top_2', text: 'Fare 5 interviste da 20 minuti: ascolta, non vendere.', done: false },
+    { id: 'top_3', text: 'Scrivere le 3 domande per il commercialista, da usare prima del primo incasso.', done: false }
   ];
 
   s.apps = [
@@ -507,13 +512,13 @@ function seedState() {
   s.compliance = [
     {
       id: 'comp_commercialista',
-      title: 'Consulenza commercialista: P.IVA, regime e store tax',
+      title: 'Consulenza commercialista prima del primo incasso',
       category: 'Fisco',
       appId: '',
-      dueDate: addDays(t, 14),
+      dueDate: addDays(t, 60),
       status: 'todo',
       recurrence: 'none',
-      notes: 'Prima di incassare. Farsi simulare tre scenari: 0 €, 5.000 €/anno, 30.000 €/anno.',
+      notes: 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno) e i costi reali, entro il budget di 50 €.',
       completedAt: ''
     },
     {
@@ -546,7 +551,7 @@ function seedState() {
       dueDate: addDays(t, 28),
       status: 'todo',
       recurrence: 'none',
-      notes: 'EUIPO, domini, app store e social. Prima di investire sul brand.',
+      notes: 'Prima verifica gratuita su EUIPO, domini, store e social. Il deposito si valuta solo dopo i ricavi.',
       completedAt: ''
     },
     {
@@ -600,37 +605,37 @@ function seedState() {
       id: 'dec_piva',
       title: 'Apro partita IVA ora o dopo i primi ricavi?',
       date: t,
-      status: 'proposed',
+      status: 'decided',
       context: 'L’attività può diventare continuativa prima dei ricavi. La risposta cambia costi, fatturazione e rischio fiscale.',
       options: 'Ora / dopo la validazione / SRL',
-      choice: '',
-      rationale: '',
-      reviewDate: addDays(t, 14),
-      notes: 'Da portare dal commercialista. Non improvvisare.'
+      choice: 'Dopo i primi ricavi',
+      rationale: 'Prima validare domanda e retention. La consulenza dal commercialista si fa appena arriva il primo incasso, non prima.',
+      reviewDate: addDays(t, 90),
+      notes: 'Soglia chiara: al primo pagamento incassato, fermarsi e parlare col commercialista.'
     },
     {
       id: 'dec_piattaforma',
       title: 'Punto su web/PWA o app store?',
       date: t,
-      status: 'proposed',
+      status: 'decided',
       context: 'La rete di esperimenti è più economica sul web. Gli store servono dopo che la retention è dimostrata.',
       options: 'PWA first / store first / entrambi',
-      choice: '',
-      rationale: '',
-      reviewDate: addDays(t, 7),
-      notes: 'Default consigliato: PWA first. Rivedere dopo 100 utenti reali.'
+      choice: 'PWA first',
+      rationale: 'Costo zero, deploy immediato, nessuna commissione. Store solo dopo 100 utenti reali e retention dimostrata.',
+      reviewDate: addDays(t, 90),
+      notes: 'Rivedere solo se una delle app supera la soglia di retention.'
     },
     {
       id: 'dec_budget',
       title: 'Qual è il budget dei prossimi 90 giorni?',
       date: t,
-      status: 'proposed',
+      status: 'decided',
       context: 'Senza un budget scritto, ogni spesa sembra piccola e il totale sfugge.',
-      options: '0 € / 500 € / 1.500 € / altro',
-      choice: '',
-      rationale: '',
-      reviewDate: addDays(t, 7),
-      notes: 'Il tempo è il costo principale. Il cash serve per dominio, commercialista e test.'
+      options: '0 € / 50 € / 500 € / altro',
+      choice: '50 € totali, tutto incluso',
+      rationale: 'Vincolo esplicito: niente spese oltre i 50 € finché non arrivano ricavi. Hosting e deploy restano gratuiti.',
+      reviewDate: addDays(t, 90),
+      notes: 'Il tempo è il costo principale: 8 ore a settimana. Il cash copre solo dominio ed eventuali test.'
     },
     {
       id: 'dec_seconda',
@@ -694,8 +699,8 @@ function seedState() {
       impact: 4,
       status: 'open',
       appId: '',
-      mitigation: 'WIP limit: 1 app in build, 2 in validazione. Una cosa ferma ogni mese.',
-      notes: 'Il portfolio deve ridurre il carico mentale, non aumentarlo.'
+      mitigation: '8 ore a settimana, WIP limit: 1 app in build, 2 in validazione. Una cosa ferma ogni mese.',
+      notes: 'Con 8 ore a settimana il portfolio deve ridurre il carico mentale, non aumentarlo.'
     },
     {
       id: 'risk_privacy',
@@ -835,6 +840,7 @@ function normalizeState(raw) {
     ...base,
     ...source,
     version: VERSION,
+    schema: 2,
     settings,
     apps: Array.isArray(source.apps) ? source.apps.map(normalizeApp) : [],
     ideas: Array.isArray(source.ideas) ? source.ideas.map(normalizeIdea) : [],
@@ -850,6 +856,43 @@ function normalizeState(raw) {
       : [],
     reviews: Array.isArray(source.reviews) ? source.reviews.filter((r) => r && typeof r === 'object').slice(0, 104) : []
   };
+
+  // Migrazione una tantum: risposte di setup (8h/settimana, 50 € totali, P.IVA dopo i ricavi).
+  // Tocca solo i valori rimasti ai vecchi default, quindi non sovrascrive scelte già fatte.
+  if (Number(source.schema || 1) < 2) {
+    if (settings.hoursWeek === 20) settings.hoursWeek = 8;
+    if (settings.budget90 === 1500) settings.budget90 = 50;
+
+    const topMigration = {
+      'Fare 10 interviste da 20 minuti: ascolta, non vendere.': 'Fare 5 interviste da 20 minuti: ascolta, non vendere.',
+      'Prenotare la consulenza dal commercialista su P.IVA e store.': 'Scrivere le 3 domande per il commercialista, da usare prima del primo incasso.'
+    };
+    settings.top3 = settings.top3.map((item) => ({ ...item, text: topMigration[item.text] || item.text }));
+
+    const decisionUpdates = {
+      dec_piva: {
+        choice: 'Dopo i primi ricavi',
+        rationale: 'Prima validare domanda e retention. La consulenza dal commercialista si fa appena arriva il primo incasso, non prima.',
+        notes: 'Soglia chiara: al primo pagamento incassato, fermarsi e parlare col commercialista.'
+      },
+      dec_piattaforma: {
+        choice: 'PWA first',
+        rationale: 'Costo zero, deploy immediato, nessuna commissione. Store solo dopo 100 utenti reali e retention dimostrata.',
+        notes: 'Rivedere solo se una delle app supera la soglia di retention.'
+      },
+      dec_budget: {
+        choice: '50 € totali, tutto incluso',
+        rationale: 'Vincolo esplicito: niente spese oltre i 50 € finché non arrivano ricavi. Hosting e deploy restano gratuiti.',
+        notes: 'Il tempo è il costo principale: 8 ore a settimana. Il cash copre solo dominio ed eventuali test.'
+      }
+    };
+
+    stateOut.decisions.forEach((decision) => {
+      const update = decisionUpdates[decision.id];
+      if (!update || decision.status !== 'proposed' || decision.choice) return;
+      Object.assign(decision, update, { status: 'decided', reviewDate: addDays(todayISO(), 90) });
+    });
+  }
 
   return stateOut;
 }
@@ -1010,7 +1053,14 @@ function init() {
     });
   }
 
-  if (!localStorage.getItem(STORAGE_KEY)) saveState();
+  // Persiste lo stato normalizzato (primo avvio e migrazioni), senza riscrivere se è già identico.
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const current = JSON.stringify(state);
+    if (stored !== current) localStorage.setItem(STORAGE_KEY, current);
+  } catch (error) {
+    console.warn('Bussola: impossibile salvare lo stato iniziale.', error);
+  }
 }
 
 function VIEWS_INCLUDES(view) {
@@ -1212,7 +1262,7 @@ function renderDashboard() {
         ${statCard(active.length, 'App attive', `${state.apps.filter((a) => a.stage === 'build').length} in build · ${state.apps.filter((a) => a.stage === 'validation').length} in validazione`)}
         ${statCard(openItems.length, 'Scadenze aperte', overdue.length ? `${overdue.length} scadute` : 'Nessuna scaduta', overdue.length > 0)}
         ${statCard(backlogIdeas.length, 'Idee da valutare', `${goodIdeas.length} sopra 24/30`)}
-        ${statCard(`${state.settings.hoursWeek}h`, 'Ore / settimana', `Budget 90gg: ${fmtEuro(state.settings.budget90)}`)}
+        ${statCard(`${state.settings.hoursWeek}h`, 'Ore / settimana', `Budget: ${fmtEuro(state.settings.budget90)}`)}
       </div>
 
       <div class="grid grid-2">
@@ -2096,7 +2146,7 @@ function renderSettings() {
           <label class="field field-full"><span>Nord a 12 mesi</span><textarea class="textarea" name="north" maxlength="400">${esc(settings.north)}</textarea></label>
           <label class="field"><span>Focus attuale</span><select class="select" name="focusAppId">${appOptions(focus ? focus.id : '', 'Nessuna app')}</select></label>
           <label class="field"><span>Ore a settimana</span><input class="input" type="number" name="hoursWeek" min="1" max="168" step="1" value="${esc(settings.hoursWeek)}"></label>
-          <label class="field"><span>Budget 90 giorni (€)</span><input class="input" type="number" name="budget90" min="0" step="50" value="${esc(settings.budget90)}"></label>
+          <label class="field"><span>Budget totale (€)</span><input class="input" type="number" name="budget90" min="0" step="10" value="${esc(settings.budget90)}"></label>
           <label class="field"><span>Partita IVA</span><select class="select" name="partitaIva">${options(['now', 'later', 'not_needed'], settings.partitaIva, { now: 'Apro ora', later: 'Dopo la validazione', not_needed: 'Non serve ancora' })}</select></label>
           <label class="field"><span>Canale principale</span><select class="select" name="channel">${options(['pwa', 'store', 'both'], settings.channel, { pwa: 'Web / PWA', store: 'App store', both: 'Entrambi' })}</select></label>
           <label class="field"><span>Tema</span><select class="select" name="theme">${options(['system', 'light', 'dark'], settings.theme, { system: 'Sistema', light: 'Chiaro', dark: 'Scuro' })}</select></label>
@@ -3004,7 +3054,7 @@ async function handleSubmit(event) {
     state.settings.studioName = formValue(formData, 'studioName') || 'Il mio studio';
     state.settings.north = formValue(formData, 'north');
     state.settings.focusAppId = formValue(formData, 'focusAppId') || null;
-    state.settings.hoursWeek = clamp(asNumber(formValue(formData, 'hoursWeek'), 20), 1, 168);
+    state.settings.hoursWeek = clamp(asNumber(formValue(formData, 'hoursWeek'), 8), 1, 168);
     state.settings.budget90 = Math.max(0, asNumber(formValue(formData, 'budget90'), 0));
     state.settings.partitaIva = formValue(formData, 'partitaIva') || 'later';
     state.settings.channel = formValue(formData, 'channel') || 'pwa';
