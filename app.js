@@ -330,7 +330,7 @@ function emptyBlock(iconName, title, text) {
 function baseState() {
   return {
     version: VERSION,
-    schema: 3,
+    schema: 4,
     createdAt: new Date().toISOString(),
     settings: {
       ownerName: '',
@@ -605,7 +605,7 @@ function seedState() {
       id: 'dec_piva',
       title: 'Apro partita IVA ora o dopo i primi ricavi?',
       date: t,
-      status: 'decided',
+      status: 'confirmed',
       context: 'L’attività può diventare continuativa prima dei ricavi. La risposta cambia costi, fatturazione e rischio fiscale.',
       options: 'Ora / dopo la validazione / SRL',
       choice: 'Dopo i primi ricavi',
@@ -617,7 +617,7 @@ function seedState() {
       id: 'dec_piattaforma',
       title: 'Punto su web/PWA o app store?',
       date: t,
-      status: 'decided',
+      status: 'confirmed',
       context: 'La rete di esperimenti è più economica sul web. Gli store servono dopo che la retention è dimostrata.',
       options: 'PWA first / store first / entrambi',
       choice: 'PWA first',
@@ -629,7 +629,7 @@ function seedState() {
       id: 'dec_budget',
       title: 'Qual è il budget dei prossimi 90 giorni?',
       date: t,
-      status: 'decided',
+      status: 'confirmed',
       context: 'Senza un budget scritto, ogni spesa sembra piccola e il totale sfugge.',
       options: '0 € / 50 € / 500 € / altro',
       choice: '50 € totali, tutto incluso',
@@ -840,7 +840,7 @@ function normalizeState(raw) {
     ...base,
     ...source,
     version: VERSION,
-    schema: 3,
+    schema: 4,
     settings,
     apps: Array.isArray(source.apps) ? source.apps.map(normalizeApp) : [],
     ideas: Array.isArray(source.ideas) ? source.ideas.map(normalizeIdea) : [],
@@ -890,7 +890,7 @@ function normalizeState(raw) {
     stateOut.decisions.forEach((decision) => {
       const update = decisionUpdates[decision.id];
       if (!update || decision.status !== 'proposed' || decision.choice) return;
-      Object.assign(decision, update, { status: 'decided', reviewDate: addDays(todayISO(), 90) });
+      Object.assign(decision, update, { status: 'confirmed', reviewDate: addDays(todayISO(), 90) });
     });
 
     const commercialista = stateOut.compliance.find((item) => item.id === 'comp_commercialista');
@@ -906,6 +906,19 @@ function normalizeState(raw) {
     if (commercialista && commercialista.notes.includes('entro il budget di 50 €')) {
       commercialista.notes = 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno). La consulenza si paga con i primi ricavi, non col budget dei test.';
     }
+  }
+
+  if (Number(source.schema || 1) < 4) {
+    const choices = {
+      dec_piva: 'Dopo i primi ricavi',
+      dec_piattaforma: 'PWA first',
+      dec_budget: '50 € totali, tutto incluso'
+    };
+    stateOut.decisions.forEach((decision) => {
+      if (decision.status === 'proposed' && choices[decision.id] && decision.choice === choices[decision.id]) {
+        decision.status = 'confirmed';
+      }
+    });
   }
 
   return stateOut;
