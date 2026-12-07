@@ -1,0 +1,12 @@
+{
+  "name": "bussola",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cruscotto local-first per gestire un portfolio di app: idee, metriche, scadenze, decisioni, rischi e rito settimanale.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs",
+    "check": "node --check app.js && node --check sw.js && node --check serve.mjs"
+  }
+}

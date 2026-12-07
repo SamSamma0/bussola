@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bussola — il cruscotto del tuo studio</title>
+<meta name="description" content="Bussola è il cruscotto local-first per gestire un portfolio di app: idee, metriche, scadenze, decisioni, rischi e rito settimanale.">
+<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bussola">
+<meta property="og:title" content="Bussola — il cruscotto del tuo studio">
+<meta property="og:description" content="Idee, app, scadenze, decisioni e rischi in un unico posto. Local-first, senza account.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a class="brand" href="#" data-nav="dashboard" aria-label="Bussola, vai a Oggi">bussola<span class="brand-dot">.</span></a>
+      <p class="brand-sub">Studio OS</p>
+    </div>
+
+    <nav class="side-nav" aria-label="Sezioni">
+      <button class="nav-item" data-nav="dashboard"><span class="nav-ico" data-icon="grid"></span><span>Oggi</span></button>
+      <button class="nav-item" data-nav="portfolio"><span class="nav-ico" data-icon="layers"></span><span>Portfolio</span><span class="nav-count" id="nav-apps">0</span></button>
+      <button class="nav-item" data-nav="ideas"><span class="nav-ico" data-icon="bulb"></span><span>Idee</span><span class="nav-count" id="nav-ideas">0</span></button>
+      <button class="nav-item" data-nav="compliance"><span class="nav-ico" data-icon="shield"></span><span>Scadenze</span><span class="nav-count nav-alert" id="nav-compliance">0</span></button>
+      <button class="nav-item" data-nav="review"><span class="nav-ico" data-icon="refresh"></span><span>Rito</span></button>
+      <div class="nav-sep"></div>
+      <button class="nav-item" data-nav="decisions"><span class="nav-ico" data-icon="branch"></span><span>Decisioni</span></button>
+      <button class="nav-item" data-nav="risks"><span class="nav-ico" data-icon="alert"></span><span>Rischi</span></button>
+      <button class="nav-item" data-nav="settings"><span class="nav-ico" data-icon="sliders"></span><span>Impostazioni</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-focus">
+        <span class="side-label">Focus attuale</span>
+        <strong id="side-focus">—</strong>
+      </div>
+      <button class="btn btn-soft btn-small btn-block" data-nav="review">Apri il rito settimanale</button>
+      <p class="side-note">I dati restano in questo browser.</p>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#" data-nav="dashboard">bussola<span class="brand-dot">.</span></a>
+      <div class="topbar-title">
+        <span class="topbar-view" id="topbar-view">Oggi</span>
+        <span class="topbar-date" id="topbar-date"></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-action="toggle-theme" aria-label="Cambia tema" title="Cambia tema"><span data-icon="moon"></span></button>
+        <button class="btn btn-primary btn-small top-review" data-nav="review">Rito</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="view" id="view-dashboard" data-view="dashboard" hidden></section>
+      <section class="view" id="view-portfolio" data-view="portfolio" hidden></section>
+      <section class="view" id="view-ideas" data-view="ideas" hidden></section>
+      <section class="view" id="view-compliance" data-view="compliance" hidden></section>
+      <section class="view" id="view-review" data-view="review" hidden></section>
+      <section class="view" id="view-decisions" data-view="decisions" hidden></section>
+      <section class="view" id="view-risks" data-view="risks" hidden></section>
+      <section class="view" id="view-settings" data-view="settings" hidden></section>
+      <section class="view" id="view-more" data-view="more" hidden></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigazione mobile">
+      <button data-nav="dashboard"><span class="nav-ico" data-icon="grid"></span><span>Oggi</span></button>
+      <button data-nav="portfolio"><span class="nav-ico" data-icon="layers"></span><span>App</span></button>
+      <button data-nav="ideas"><span class="nav-ico" data-icon="bulb"></span><span>Idee</span></button>
+      <button data-nav="compliance"><span class="nav-ico" data-icon="shield"></span><span>Scadenze</span></button>
+      <button data-nav="more"><span class="nav-ico" data-icon="more"></span><span>Altro</span></button>
+    </nav>
+  </div>
+</div>
+
+<dialog id="modal" class="modal">
+  <form id="modal-form" method="dialog" novalidate>
+    <div class="modal-head">
+      <h2 id="modal-title">—</h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Chiudi"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-action="close-modal">Annulla</button>
+      <button class="btn btn-primary" type="submit" id="modal-submit">Salva</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="modal modal-small">
+  <div class="modal-head">
+    <h2 id="confirm-title">Sei sicuro?</h2>
+  </div>
+  <div class="modal-body">
+    <p class="muted" id="confirm-body">Questa azione non si può annullare.</p>
+  </div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost" type="button" id="confirm-no">Annulla</button>
+    <button class="btn btn-danger" type="button" id="confirm-yes">Elimina</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Bussola ha bisogno di JavaScript per funzionare.</p></noscript>
+<script src="./app.js"></script>
+</body>
+</html>

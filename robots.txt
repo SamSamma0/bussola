@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samsamma0.github.io/bussola/sitemap.xml
