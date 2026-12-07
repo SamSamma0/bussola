@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "Cruscotto local-first per gestire un portfolio di app: idee, metriche, scadenze, decisioni, rischi e rito settimanale.",
-  "homepage": "https://samsamma0.github.io/bussola/",
   "repository": {
     "type": "git",
     "url": "https://github.com/SamSamma0/bussola.git"

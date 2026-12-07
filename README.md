@@ -4,8 +4,6 @@
 
 Bussola tiene in un solo posto ciò che altrimenti resta in testa: portfolio, idee, scadenze, decisioni, rischi e rito settimanale. Nessun account, nessun backend, nessun analytics. I dati restano nel browser e si esportano con un backup JSON.
 
-Live: <https://samsamma0.github.io/bussola/>
-
 ---
 
 ## Cosa risolve
@@ -65,7 +63,7 @@ Profilo, focus, ore, budget, P.IVA, canale, tema, export JSON, export Markdown, 
 - Nessuna build, nessuna dipendenza runtime.
 - `localStorage` con chiave `bussola.v1`.
 - Font self-hosted: Fraunces e Inter (OFL).
-- Service worker con cache versionata (`bussola-v12`).
+- Service worker con cache versionata (`bussola-v13`).
 - Manifest PWA installabile.
 - Server statico locale in Node per test e deploy.
 - Lighthouse: Accessibilità 100, Best Practices 100, SEO 100.
@@ -121,7 +119,7 @@ Poi:
 1. GitHub → Settings → Pages.
 2. Source: **Deploy from a branch**.
 3. Branch: `main`, folder `/ (root)`.
-4. Attendi la build e apri `https://samsamma0.github.io/bussola/`.
+4. Attendi la build e apri l’URL che GitHub mostra nelle impostazioni Pages.
 
 Il service worker usa percorsi relativi, quindi funziona anche nella sottocartella `/bussola/`.
 
@@ -140,7 +138,6 @@ bussola/
 ├─ serve.mjs
 ├─ package.json
 ├─ robots.txt
-├─ sitemap.xml
 ├─ fonts/
 │  ├─ fraunces-latin-normal.woff2
 │  ├─ fraunces-latin-italic.woff2

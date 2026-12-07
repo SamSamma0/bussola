@@ -1,4 +1,3 @@
+# Bussola — uso personale. Nessuna indicizzazione.
 User-agent: *
-Allow: /
-
-Sitemap: https://samsamma0.github.io/bussola/sitemap.xml
+Disallow:
