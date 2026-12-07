@@ -65,7 +65,7 @@ Profilo, focus, ore, budget, P.IVA, canale, tema, export JSON, export Markdown, 
 - Nessuna build, nessuna dipendenza runtime.
 - `localStorage` con chiave `bussola.v1`.
 - Font self-hosted: Fraunces e Inter (OFL).
-- Service worker con cache versionata (`bussola-v10`).
+- Service worker con cache versionata (`bussola-v11`).
 - Manifest PWA installabile.
 - Server statico locale in Node per test e deploy.
 - Lighthouse: Accessibilità 100, Best Practices 100, SEO 100.

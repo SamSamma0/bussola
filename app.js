@@ -330,7 +330,7 @@ function emptyBlock(iconName, title, text) {
 function baseState() {
   return {
     version: VERSION,
-    schema: 2,
+    schema: 3,
     createdAt: new Date().toISOString(),
     settings: {
       ownerName: '',
@@ -518,7 +518,7 @@ function seedState() {
       dueDate: addDays(t, 60),
       status: 'todo',
       recurrence: 'none',
-      notes: 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno) e i costi reali, entro il budget di 50 €.',
+      notes: 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno). La consulenza si paga con i primi ricavi, non col budget dei test.',
       completedAt: ''
     },
     {
@@ -840,7 +840,7 @@ function normalizeState(raw) {
     ...base,
     ...source,
     version: VERSION,
-    schema: 2,
+    schema: 3,
     settings,
     apps: Array.isArray(source.apps) ? source.apps.map(normalizeApp) : [],
     ideas: Array.isArray(source.ideas) ? source.ideas.map(normalizeIdea) : [],
@@ -897,7 +897,14 @@ function normalizeState(raw) {
     if (commercialista && commercialista.status !== 'done' && commercialista.title.startsWith('Consulenza commercialista: P.IVA')) {
       commercialista.title = 'Consulenza commercialista prima del primo incasso';
       commercialista.dueDate = addDays(todayISO(), 60);
-      commercialista.notes = 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno) e i costi reali, entro il budget di 50 €.';
+      commercialista.notes = 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno). La consulenza si paga con i primi ricavi, non col budget dei test.';
+    }
+  }
+
+  if (Number(source.schema || 1) < 3) {
+    const commercialista = stateOut.compliance.find((item) => item.id === 'comp_commercialista');
+    if (commercialista && commercialista.notes.includes('entro il budget di 50 €')) {
+      commercialista.notes = 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno). La consulenza si paga con i primi ricavi, non col budget dei test.';
     }
   }
 
