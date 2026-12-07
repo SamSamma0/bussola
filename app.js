@@ -892,6 +892,13 @@ function normalizeState(raw) {
       if (!update || decision.status !== 'proposed' || decision.choice) return;
       Object.assign(decision, update, { status: 'decided', reviewDate: addDays(todayISO(), 90) });
     });
+
+    const commercialista = stateOut.compliance.find((item) => item.id === 'comp_commercialista');
+    if (commercialista && commercialista.status !== 'done' && commercialista.title.startsWith('Consulenza commercialista: P.IVA')) {
+      commercialista.title = 'Consulenza commercialista prima del primo incasso';
+      commercialista.dueDate = addDays(todayISO(), 60);
+      commercialista.notes = 'Non serve aprire la P.IVA ora. Farsi simulare tre scenari (0 €, 5.000 €/anno, 30.000 €/anno) e i costi reali, entro il budget di 50 €.';
+    }
   }
 
   return stateOut;

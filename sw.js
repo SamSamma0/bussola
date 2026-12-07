@@ -1,7 +1,7 @@
 /* Bussola — service worker.
    Cache-first per gli asset, network-first per la navigazione. */
 
-const CACHE = 'bussola-v9';
+const CACHE = 'bussola-v10';
 const ASSETS = [
   './',
   './index.html',
