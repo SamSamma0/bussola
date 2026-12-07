@@ -1,7 +1,7 @@
 /* Bussola — service worker.
    Cache-first per gli asset, network-first per la navigazione. */
 
-const CACHE = 'bussola-v11';
+const CACHE = 'bussola-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -21,7 +21,14 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => Promise.all(ASSETS.map(async (url) => {
+        // cache: 'reload' evita di precaricare una versione vecchia dalla cache HTTP.
+        const response = await fetch(new Request(url, { cache: 'reload' }));
+        if (!response || !response.ok) throw new Error(`Asset non disponibile: ${url}`);
+        await cache.put(url, response);
+      })))
+      .then(() => self.skipWaiting())
   );
 });
 
