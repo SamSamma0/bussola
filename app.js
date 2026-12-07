@@ -1191,10 +1191,23 @@ function toast(message) {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((error) => {
-      console.warn('Bussola: service worker non registrato.', error);
+  window.addEventListener('load', async () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Ricarica solo se c'era già una versione attiva e non c'è un dialog aperto.
+      if (!hadController || refreshing || document.querySelector('dialog[open]')) return;
+      refreshing = true;
+      window.location.reload();
     });
+
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      registration.update().catch(() => {});
+    } catch (error) {
+      console.warn('Bussola: service worker non registrato.', error);
+    }
   });
 }
 
